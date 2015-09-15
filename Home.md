@@ -1,4 +1,7 @@
 Welcome to the Ericsson-Cloud-INI-Practicum-Fall2015 wiki!
+![Ericcson](https://cloud.githubusercontent.com/assets/3294244/9865925/71e811d2-5b11-11e5-8a30-1eb1d6eb3dc9.png) ![INI](https://cloud.githubusercontent.com/assets/3294244/9865983/eb74e25a-5b11-11e5-89da-746f07b1b23f.png)
+* For information about this project, check this wiki.
+* For information about development activities, check the [issue tracker](https://github.com/cmusv-sc/Ericsson-Cloud-INI-Practicum-Fall2015/issues)
 ## Overview
 We will examine the [Microservices](http://microservices.io/patterns/microservices.html) architectural style to develop cloud-­scale applications, focusing on software patterns, support modules, and tools required to make these applications highly scalable and simple to analyze. This will involve building a media application (along the lines of [Netflix](http://www.netflix.com/browse) and [Hulu](http://www.hulu.com/)) as a set of microservices using the [Spring Cloud framework](http://projects.spring.io/spring-cloud/). The deployed service should scale to support metadata queries across 100,000+ media titles from 10000+ users. We will explore efficient methods to embed introspection into the application to enable capabilities such as call graph analysis, bottleneck and root-­cause analysis, and to be able to debug 99.9th percentile­ SLA violations.
 ## Quick Start
