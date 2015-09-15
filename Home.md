@@ -36,8 +36,8 @@ We will examine the [Microservices](http://microservices.io/patterns/microservic
 ## Contributors
 
 ### CMU INI team:
-* Anshima Gupta
 * Abhishek Shivanna
+* Anshima Gupta
 * Mayank Singh Shishodia
 * Ruiqi Wang
 * Yifan Li
