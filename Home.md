@@ -1,5 +1,5 @@
 Welcome to the Ericsson-Cloud-INI-Practicum-Fall2015 wiki!
-## Introduction
+## Overview
 ## Quick Start
 ## System Design
 ## Service In Detail
