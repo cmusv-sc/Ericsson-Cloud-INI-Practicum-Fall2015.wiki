@@ -12,3 +12,4 @@ Welcome to the Ericsson-Cloud-INI-Practicum-Fall2015 wiki!
 
 ## More about Monitoring and Logging
 ## Adding new feature Best Practice
+## Contributor
