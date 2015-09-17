@@ -24,6 +24,11 @@ We will examine the [Microservices](http://microservices.io/patterns/microservic
 
 [Long Version]()
 
+## Benchmarking
+**Short Version**
+
+[Long Version]()
+
 ## Monitoring
 **Short Version**
 
