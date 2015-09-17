@@ -24,7 +24,7 @@ We will examine the [Microservices](http://microservices.io/patterns/microservic
 
 [Long Version]()
 
-## More about Monitoring and Logging
+## Monitoring
 **Short Version**
 
 [Long Version]()
