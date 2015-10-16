@@ -29,4 +29,12 @@
 * Challenges:
  * Networking was a big challenge. Still not sure how the services can find each other if they are deployed on different EC2 instances as the IP that they register with on Eureka is with the internal ip that is allocated to each container by the host machine. By default it was seen that the container's register to Eureka using the container ID that is assigned to them. Needed to set a config in order to register with IP addresses. But still the problem of running containers on different instances remains.
 * Learnt a lot about Docker and how to work with Docker images.
+Docker commands used to run the containers:
+```
+docker run -p 27017:27017 --name mongo -d mongo
+docker run --name eureka -d -p 8761:8761 abhishekshivanna/eureka
+docker run --name movies --link mongo:mongo -d -p 9090:9090 abhishekshivanna/movie-service
+docker run --name ratings --link mongo:mongo -d -p 8181:8181 abhishekshivanna/ratings-service
+docker run --name api-gateway --link mongo:mongo -d -p 9999:9999 abhishekshivanna/api-gateway
+```
 
