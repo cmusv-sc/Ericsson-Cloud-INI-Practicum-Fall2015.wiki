@@ -42,7 +42,7 @@ docker run --name api-gateway --link mongo:mongo -d -p 9999:9999 abhishekshivann
 In this sprint I tried getting the services which are deployed on Docker containers to be able to register with Eureka using the host's IP and Port binding.
 I first tried creating a VPC on AWS with a range of IP addresses that could be shared among all EC2 instances that would be in the cluster. The goal was to somehow get the Docker daemon to allocate IPs to the containers in this IP range, so that the all services if launched within this cluster will register with Eureka with the IPs and be reachable.
 
-But this attempt was in futile as it seems like there was no way to get the Docker daemon to allocate IPs from this range. Various articles were followed in order to get this working.
+But this attempt was futile as it seems like there was no way to get the Docker daemon to allocate IPs from this range. Various articles were followed in order to get this working.
 
 [http://sttts.github.io/docker/network/2015/01/31/poor-mens-cluster-container-ips.html](http://sttts.github.io/docker/network/2015/01/31/poor-mens-cluster-container-ips.html)
 
