@@ -38,3 +38,47 @@ docker run --name ratings --link mongo:mongo -d -p 8181:8181 abhishekshivanna/ra
 docker run --name api-gateway --link mongo:mongo -d -p 9999:9999 abhishekshivanna/api-gateway
 ```
 
+## Sprint 6:
+In this sprint I tried getting the services which are deployed on Docker containers to be able to register with Eureka using the host's IP and Port binding.
+I first tried creating a VPC on AWS with a range of IP addresses that could be shared among all EC2 instances that would be in the cluster. The goal was to somehow get the Docker daemon to allocate IPs to the containers in this IP range, so that the all services if launched within this cluster will register with Eureka with the IPs and be reachable.
+
+But this attempt was in futile as it seems like there was no way to get the Docker daemon to allocate IPs from this range. Various articles were followed in order to get this working.
+
+[http://sttts.github.io/docker/network/2015/01/31/poor-mens-cluster-container-ips.html](http://sttts.github.io/docker/network/2015/01/31/poor-mens-cluster-container-ips.html)
+
+[http://www.slideshare.net/sttts/docker-clusternetworking](http://www.slideshare.net/sttts/docker-clusternetworking)
+
+I also tried AWS's ECS inorder to launch our services, but ECS also suffers from the same problems as not having a cluster wide IP range assigned to a container that reachable across nodes.
+
+Finally, an approach that seems to work best is to use the PORT and HOST IP passed in as environment variables to register with eureka.
+The following script is used to launch an instance on an EC2 instance.
+
+```bash
+#!/bin/bash
+
+SERVICE_PORT=$(python -c 'import socket; s=socket.socket(); s.bind(("", 0)); print(s.getsockname()[1]); s.close()')
+HOST_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+EUREKA_IP=52.23.233.86
+EUREKA_PORT=8761
+
+docker run -d -e SERVICE_PORT=$SERVICE_PORT -e HOST_IP=$HOST_IP -e EUREKA_IP=$EUREKA_IP -e EUREKA_PORT=$EUREKA_PORT -p $SERVICE_PORT:$SERVICE_PORT abhishekshivanna/$1
+```
+It is to be noted that the IP and PORT on which the Eureka service runs on needs to be known in advance.
+Also the application.yml needed modification in order to be able to find Eureka and register with it using this approach. The changes to application.yml are:
+```yaml
+server:
+  port: ${SERVICE_PORT}
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://${EUREKA_IP}:${EUREKA_PORT}/eureka/
+  instance:
+    ip-address: ${HOST_IP}
+    prefer-ip-address: true
+
+spring:
+  application:
+    name: frontend
+
+```
