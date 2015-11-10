@@ -38,8 +38,9 @@ We will examine the [Microservices](http://microservices.io/patterns/microservic
 
 [Long Version]()
 ##Dev Journals
-
-
+[Abhishek's Dev](https://github.com/cmusv-sc/Ericsson-Cloud-INI-Practicum-Fall2015/wiki/Abhishek's-Dev-Journal)
+[Anshima's Dev](https://github.com/cmusv-sc/Ericsson-Cloud-INI-Practicum-Fall2015/wiki/Anshima's-Dev-Jourrnal)
+[Yifan's Dev](https://github.com/cmusv-sc/Ericsson-Cloud-INI-Practicum-Fall2015/wiki/Yifan's-Dev-Journal)
 ## Contributors
 
 ### CMU INI team:
