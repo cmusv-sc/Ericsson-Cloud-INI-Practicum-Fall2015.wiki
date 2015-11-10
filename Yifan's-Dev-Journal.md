@@ -5,3 +5,6 @@ It's pretty easy to use spring cloud to develop a MVP CRUD web application backe
 Spring plays pretty well with a template engine called [Thymeleaf](http://www.thymeleaf.org/).
 By using Thymeleaf, developers could do some basic data binding in the html file. It even provides the functionality to render a list of objects or areas.
 We developed our basic frontend using Thymeleaf and Bootstrap. It still has a lot of space to improve but it still has given us some essential visual effects.
+
+##Use a single model project for all microservices
+At the beginning of developing, we were creating models everywhere in the system including API gateway and Frontend Servers. It is not bug prone at all. However, we quickly realized we should use Maven help us manage a single model projects for all the micro-services. We did so, and this change saved us a lot of time on debugging some parsing error. 
