@@ -37,6 +37,8 @@ We will examine the [Microservices](http://microservices.io/patterns/microservic
 **Short Version**
 
 [Long Version]()
+##Dev Journals
+
 
 ## Contributors
 
